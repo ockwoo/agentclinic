@@ -1,0 +1,113 @@
+/* ---------- 커스텀 속성 ---------- */
+
+:root {
+  --color-bg: #f6f8fb;
+  --color-surface: #ffffff;
+  --color-text: #1f2933;
+  --color-muted: #616e7c;
+  --color-primary: #3f6ad8;
+  --color-border: #e4e7eb;
+
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+
+  --content-width: 64rem;
+}
+
+/* ---------- 리셋 ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* ---------- 타이포그래피 ---------- */
+
+body {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: 2.5rem;
+}
+
+h1 + p {
+  margin-top: var(--space-1);
+  font-size: 1.25rem;
+  color: var(--color-muted);
+}
+
+a {
+  color: var(--color-primary);
+}
+
+/* ---------- 레이아웃: header / main / footer ---------- */
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* 본문 폭을 --content-width로 제한하고 좁은 화면에서는 좌우 여백을 유지 */
+.site-header,
+.site-main,
+.site-footer {
+  padding-inline: max(var(--space-3), (100% - var(--content-width)) / 2);
+}
+
+.site-header {
+  padding-block: var(--space-2);
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.site-brand {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.site-brand:hover {
+  color: var(--color-primary);
+}
+
+.site-main {
+  flex: 1;
+  padding-block: var(--space-4);
+}
+
+.site-footer {
+  padding-block: var(--space-3);
+  font-size: 0.875rem;
+  color: var(--color-muted);
+  border-top: 1px solid var(--color-border);
+}

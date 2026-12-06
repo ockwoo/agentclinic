@@ -7,12 +7,14 @@
 ## 1단계 — Hello Hono
 - `tsx` 개발 서버와 함께 Hono 설치 및 설정
 - "AgentClinic is open for business"를 반환하는 단일 `/` 라우트
-- TypeScript 타입이 처음부터 끝까지 동작하는지 확인
-
-## 2단계 — 기본 레이아웃
-- 서버 사이드 JSX 레이아웃 컴포넌트 (header, nav, main, footer)
+- 서버 사이드 JSX 메인 레이아웃 컴포넌트 (header, main, footer)
 - 기본 CSS (커스텀 속성, 리셋, 타이포그래피)
 - 모든 라우트가 공유 레이아웃 안에서 렌더링됨
+- TypeScript 타입이 처음부터 끝까지 동작하는지 확인
+
+## 2단계 — 내비게이션
+- 공유 레이아웃의 header에 사이트 내비게이션(`<nav>`) 추가
+- 모든 라우트에서 같은 내비게이션이 보임
 
 ## 3단계 — 에이전트 목록
 - SQLite 데이터베이스 + 첫 마이그레이션 (`agents` 테이블)
