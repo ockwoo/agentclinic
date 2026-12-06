@@ -1,4 +1,5 @@
-# 기술 스택
+ 
+ # 기술 스택
 
 AgentClinic은 서버 사이드 TypeScript 애플리케이션입니다. 모든 렌더링은 서버에서 이루어지며, 브라우저는 잘 동작하고 보기에도 좋은 순수 HTML을 받습니다.
 
@@ -29,6 +30,10 @@ Express/Fastify 대신 [Hono](https://hono.dev)를 선택한 이유:
 ## 테스트
 
 - **Vitest** — 빠르고, TypeScript를 네이티브로 지원하며, 나머지 스택과 호환됨
+- 각 단계 `validation.md`의 완료 기준은 가능한 한 Vitest 테스트로 검증함. 브라우저 화면 확인처럼 자동화하기 어려운 기준만 수동 확인으로 남김
+- 라우트 테스트는 서버를 띄우지 않고 Hono의 `app.request()`로 요청을 보내 응답을 검사함. 이를 위해 앱 정의(`src/app.tsx`)와 서버 시작(`src/index.tsx`)을 분리함
+- 테스트 파일은 대상 파일 옆에 `*.test.ts`로 둠
+- `npm test`(`vitest run`)는 한 번 실행하고 종료함. 머지 전에 `npm run typecheck`와 함께 통과해야 함
 
 ## 도구
 
