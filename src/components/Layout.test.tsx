@@ -4,7 +4,7 @@ import { Header } from './Header.js'
 import { Layout } from './Layout.js'
 import { Main } from './Main.js'
 
-// Unit tests for the shared layout and its parts (phase 1 criterion 6 at the component level).
+// Unit tests for the shared layout and its parts (phase 1 criteria 6 and 10 at the component level).
 // The components are synchronous, so toString() returns the rendered HTML directly.
 
 describe('Header', () => {
@@ -48,18 +48,21 @@ describe('Layout', () => {
       <p>page content</p>
     </Layout>
   ).toString()
+  const head = html.match(/<head>(.*)<\/head>/s)?.[1] ?? ''
 
   it('renders a complete HTML document', () => {
     expect(html).toMatch(/^<html lang="en"><head>.*<\/head><body>.*<\/body><\/html>$/s)
   })
 
   it('sets up the document head', () => {
-    const head = html.match(/<head>(.*)<\/head>/s)?.[1] ?? ''
-
     expect(head).toContain('<meta charset="utf-8"/>')
-    expect(head).toContain('<meta name="viewport" content="width=device-width, initial-scale=1"/>')
     expect(head).toContain('<title>AgentClinic</title>')
     expect(head).toContain('<link rel="stylesheet" href="/public/styles.css"/>')
+  })
+
+  it('lets the page scale to the device width without blocking zoom (criterion 10)', () => {
+    expect(head).toContain('<meta name="viewport" content="width=device-width, initial-scale=1"/>')
+    expect(head).not.toMatch(/user-scalable=no|maximum-scale/)
   })
 
   it('places header, main and footer in order, with children inside main', () => {

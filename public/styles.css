@@ -16,6 +16,20 @@
   --space-4: 2.5rem;
 
   --content-width: 64rem;
+
+  /* 화면 폭에 따라 바뀌는 값. 기본값은 좁은 화면용이고, 넓은 화면용 값은 아래 브레이크포인트에서 지정 */
+  --gutter: var(--space-2);
+  --main-padding-block: var(--space-3);
+}
+
+/* ---------- 브레이크포인트 (모바일 우선) ----------
+   40rem(태블릿), 64rem(데스크톱) 두 개만 사용. 규칙은 specs/tech-stack.md의 "반응형 디자인" 참고 */
+
+@media (min-width: 40rem) {
+  :root {
+    --gutter: var(--space-3);
+    --main-padding-block: var(--space-4);
+  }
 }
 
 /* ---------- 리셋 ---------- */
@@ -30,10 +44,17 @@
   margin: 0;
 }
 
+html {
+  /* 모바일 브라우저가 가로 모드에서 글자를 임의로 키우지 않게 함 */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
 img,
 svg {
   display: block;
   max-width: 100%;
+  height: auto;
 }
 
 /* ---------- 타이포그래피 ---------- */
@@ -45,6 +66,8 @@ body {
   color: var(--color-text);
   background: var(--color-bg);
   -webkit-font-smoothing: antialiased;
+  /* 긴 단어나 URL이 좁은 화면에서 가로 스크롤을 만들지 않게 줄바꿈 */
+  overflow-wrap: break-word;
 }
 
 h1,
@@ -53,13 +76,14 @@ h3 {
   line-height: 1.2;
 }
 
+/* 큰 글자는 화면 폭에 따라 유동적으로: 320px에서 1.75rem, 넓은 화면에서 최대 2.5rem */
 h1 {
-  font-size: 2.5rem;
+  font-size: clamp(1.75rem, 1.25rem + 2.5vw, 2.5rem);
 }
 
 h1 + p {
   margin-top: var(--space-1);
-  font-size: 1.25rem;
+  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.25rem);
   color: var(--color-muted);
 }
 
@@ -76,20 +100,24 @@ body {
   min-height: 100dvh;
 }
 
-/* 본문 폭을 --content-width로 제한하고 좁은 화면에서는 좌우 여백을 유지 */
+/* 본문 폭을 --content-width로 제한하고 좁은 화면에서는 좌우 여백(--gutter)을 유지 */
 .site-header,
 .site-main,
 .site-footer {
-  padding-inline: max(var(--space-3), (100% - var(--content-width)) / 2);
+  padding-inline: max(var(--gutter), (100% - var(--content-width)) / 2);
 }
 
 .site-header {
-  padding-block: var(--space-2);
+  padding-block: var(--space-1);
   background: var(--color-surface);
   border-bottom: 1px solid var(--color-border);
 }
 
+/* 터치 대상은 최소 44px(2.75rem) 높이 */
 .site-brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
   font-size: 1.25rem;
   font-weight: 700;
   color: var(--color-text);
@@ -102,7 +130,7 @@ body {
 
 .site-main {
   flex: 1;
-  padding-block: var(--space-4);
+  padding-block: var(--main-padding-block);
 }
 
 .site-footer {
