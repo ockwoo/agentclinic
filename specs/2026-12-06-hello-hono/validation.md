@@ -39,8 +39,28 @@ HTTP 상태는 `200 OK`여야 합니다. 응답 본문은 HTML이어야 하며 �
 
 `tsconfig.json`에 `"strict": true`가 있어야 합니다.
 
+### 6. 페이지가 메인 레이아웃 안에서 렌더링됨
+
+기준 3의 `curl -i http://localhost:3000` 응답 본문에 다음이 있어야 합니다.
+
+- 맨 앞의 `<!DOCTYPE html>`
+- `<header>`, `<main>`, `<footer>` 요소 (`<h1>`과 태그라인은 `<main>` 안에 있음)
+- `<head>` 안의 `<link rel="stylesheet" href="/public/styles.css">`
+
+### 7. 스타일시트가 서빙됨
+
+```
+curl -i http://localhost:3000/public/styles.css
+```
+
+HTTP 상태는 `200 OK`, `Content-Type`은 `text/css`여야 합니다.
+
+### 8. 브라우저에서 스타일이 적용됨
+
+브라우저로 `http://localhost:3000`을 열었을 때 스타일시트가 적용되어 있어야 합니다. 헤더와 푸터가 본문과 구분되어 보여야 하고, 푸터는 화면 아래쪽에 붙어 있어야 합니다.
+
 ## 필수 아님
 
 - 이 단계에서는 자동화 테스트가 필요 없음
 - CI 파이프라인이 필요 없음
-- 브라우저 렌더링은 확인하지 않음 (curl로 충분)
+- 색상, 간격 같은 디자인 세부는 검토하지 않음. 브라우저 확인은 기준 8의 스타일 적용 여부로 충분
