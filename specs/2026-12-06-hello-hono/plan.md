@@ -45,13 +45,22 @@
     - 빌드 단계가 없으므로 Node가 `.css`를 직접 import할 수 없음. CSS는 정적 파일로 제공
 18. `Layout`의 `<head>`에 `<link rel="stylesheet" href="/public/styles.css">` 추가
 
-## 그룹 7 — 검증
+## 그룹 7 — 자동화 테스트
+
+19. `npm install -D vitest`로 Vitest 설치, `package.json` 스크립트에 `"test": "vitest run"` 추가
+20. 앱 정의를 `src/app.tsx`로 분리해 `export const app`으로 내보내고, `src/index.tsx`는 `serve()`만 담당하도록 수정
+    - 테스트가 서버를 띄우지 않고 `app.request()`로 요청을 보낼 수 있게 하기 위함
+21. `src/app.test.ts` 작성 — 홈 페이지 HTML(기준 3), 레이아웃(기준 6), 스타일시트 서빙(기준 7), 없는 정적 파일의 404
+22. `src/config.test.ts` 작성 — `hono` 버전 고정(기준 4), `"strict": true`(기준 5)
+23. `src/components/Layout.test.tsx` 작성 — `Header`, `Main`, `Footer`, `Layout` 컴포넌트 단위 테스트(기준 6)
+    - 컴포넌트를 라우트 없이 직접 렌더링해 마크업을 검사함
+    - `Footer`의 연도는 `vi.setSystemTime()`으로 시각을 고정해 검사함
+
+## 그룹 8 — 검증
 
 `validation.md`의 완료 기준을 확인합니다.
 
-19. `npm run typecheck` 실행 — 에러 없이 종료 코드 0이어야 함 (기준 1)
-20. `npm run dev` 실행 후 `curl -i localhost:3000`으로 `200 OK`, `<h1>AgentClinic</h1>`, 태그라인이 담긴 HTML이 오는지 확인 (기준 2, 3)
-21. 같은 응답에 `<!DOCTYPE html>`, `<header>`, `<main>`, `<footer>`, 스타일시트 `<link>`가 있는지 확인 (기준 6)
-22. `curl -i localhost:3000/public/styles.css`로 `200 OK`, `Content-Type: text/css`가 오는지 확인 (기준 7)
-23. 브라우저로 `localhost:3000`을 열어 스타일이 적용되고 푸터가 화면 아래쪽에 붙는지 확인 (기준 8)
-24. `package.json`의 `hono` 버전에 `^`나 `~`가 없는지, `tsconfig.json`에 `"strict": true`가 있는지 확인 (기준 4, 5)
+24. `npm run typecheck` 실행 — 에러 없이 종료 코드 0이어야 함 (기준 1)
+25. `npm test` 실행 — 모든 테스트가 통과하고 종료 코드 0이어야 함 (기준 3~7, 9)
+26. `npm run dev` 실행 후 서버가 포트 3000에서 요청을 기다리는지 확인 (기준 2)
+27. 브라우저로 `localhost:3000`을 열어 스타일이 적용되고 푸터가 화면 아래쪽에 붙는지 확인 (기준 8)
